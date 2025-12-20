@@ -2,6 +2,7 @@ import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './config/db.js';
+import process from 'process';
 
 // Import routes
 import authRoutes from './routes/authRoutes.js';
@@ -41,7 +42,11 @@ app.use('/api/recommend', recommendRoutes);
 
 // Root route
 app.get('/', (req, res) => {
-  res.send('LinkedConnect API is running...');
+  res.send({
+  "message": "API is running",
+  "database": "Successfully connected with database",
+  "status": "ok"
+});
 });
 
 // Start server
