@@ -26,33 +26,47 @@ connectDB();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware - CORS configuration
+// CORS Configuration - Must be FIRST middleware
+const allowedOrigins = [
+  'https://bhavyasoneji.github.io',
+  'https://bhavyasoneji.github.io/Linked-Connect-Recommendation-System',
+  'http://localhost:5173',
+  'http://localhost:5000'
+];
+
+// Manual CORS headers middleware (most reliable for all environments)
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  
+  if (allowedOrigins.includes(origin) || !origin) {
+    res.setHeader('Access-Control-Allow-Origin', origin || '*');
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS, PATCH');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With, Accept');
+    res.setHeader('Access-Control-Max-Age', '86400');
+  }
+  
+  // Handle preflight OPTIONS request
+  if (req.method === 'OPTIONS') {
+    return res.status(204).end();
+  }
+  
+  next();
+});
+
+// Backup CORS package configuration
 app.use(cors({
   origin: function (origin, callback) {
-    const allowedOrigins = [
-      'https://bhavyasoneji.github.io',
-      'https://bhavyasoneji.github.io/Linked-Connect-Recommendation-System',
-      'http://localhost:5173',
-      'http://localhost:5000'
-    ];
-    // Allow requests with no origin (like mobile apps or curl requests)
-    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+    if (!origin || allowedOrigins.includes(origin)) {
       callback(null, true);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      callback(null, false);
     }
   },
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
-  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
-  exposedHeaders: ['Content-Length', 'X-Request-Id'],
-  maxAge: 86400, // 24 hours
-  preflightContinue: false,
-  optionsSuccessStatus: 204
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept']
 }));
-
-// Handle preflight requests explicitly
-app.options('*', cors());
 
 app.use(express.json());
 
