@@ -5,9 +5,9 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
-    "start": "bun server.js",
-    "dev": "bun --watch server.js",
-    "seed": "bun seed/seedData.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node seed/seedData.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
