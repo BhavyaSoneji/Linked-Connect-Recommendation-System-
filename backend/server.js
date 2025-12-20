@@ -28,16 +28,32 @@ const PORT = process.env.PORT || 5000;
 
 // Middleware - CORS configuration
 app.use(cors({
-  origin: [
-    'https://bhavyasoneji.github.io',
-    'https://bhavyasoneji.github.io/Linked-Connect-Recommendation-System',
-    'http://localhost:5173',
-    'http://localhost:5000'
-  ],
+  origin: function (origin, callback) {
+    const allowedOrigins = [
+      'https://bhavyasoneji.github.io',
+      'https://bhavyasoneji.github.io/Linked-Connect-Recommendation-System',
+      'http://localhost:5173',
+      'http://localhost:5000'
+    ];
+    // Allow requests with no origin (like mobile apps or curl requests)
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type', 'Authorization']
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
+  exposedHeaders: ['Content-Length', 'X-Request-Id'],
+  maxAge: 86400, // 24 hours
+  preflightContinue: false,
+  optionsSuccessStatus: 204
 }));
+
+// Handle preflight requests explicitly
+app.options('*', cors());
+
 app.use(express.json());
 
 // Routes
