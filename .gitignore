@@ -12,7 +12,6 @@ dist-ssr
 *.local
 
 # Environment variables
-.env
 backend/.env
 
 # Editor directories and files
