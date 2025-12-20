@@ -1,15 +1,19 @@
 {
   "name": "recomendationsystem",
+  "homepage": "https://bhavyasoneji.github.io/Linked-Connect-Recommendation-System/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "deploy":"gh-pages -h dist",
+    "predeploy" : "npm run build",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "gh-pages": "^6.3.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "react-router-dom": "^6.28.0"
